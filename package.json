@@ -1,5 +1,16 @@
 {
+  "name": "notepad-electron",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "Heitor Silvano",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
   "dependencies": {
     "electron": "^37.3.1"
-  }
+  },
+  "devDependencies": {}
 }
