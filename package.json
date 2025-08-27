@@ -5,12 +5,23 @@
   "license": "ISC",
   "author": "Heitor Silvano",
   "type": "commonjs",
-  "main": "main.js",
+  "main": "dist/main.js",
   "scripts": {
-    "start": "electron ."
+    "build": "tsc && tsc -p tsconfig.renderer.json && npm run copy-static",
+    "copy-static": "cp -r src/* dist/",
+    "start": "npm run build && electron dist/main.js",
+    "dev": "npm run build && electron dist/main.js --dev",
+    "watch": "concurrently \"tsc -w\" \"tsc -w -p tsconfig.renderer.json\" \"wait-on dist/main.js && electron dist/main.js --dev\""
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "concurrently": "^9.2.0",
+    "copyfiles": "^2.4.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2",
+    "wait-on": "^8.0.4"
   },
   "dependencies": {
     "electron": "^37.3.1"
-  },
-  "devDependencies": {}
+  }
 }

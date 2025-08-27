@@ -1,9 +1,10 @@
 const { app, BrowserWindow, Menu, ipcMain } = require('electron')
+const path = require('path')
 
 const isMac = process.platform === 'darwin'
 
 let file = {}
-let mainWindow = null
+let mainWindow: any = null
 
 async function createWindow() {
   mainWindow = new BrowserWindow({
@@ -12,12 +13,14 @@ async function createWindow() {
     titleBarStyle: 'hidden',
     frame: false,
     webPreferences: {
-      nodeIntegration: true,
-      contextIsolation: false,
+      nodeIntegration: false,
+      contextIsolation: true,
+      enableRemoteModule: false,
+      preload: path.join(__dirname, 'preload.js')
     }
   })
 
-  await mainWindow.loadFile('src/pages/editor/index.html')
+  await mainWindow.loadFile('./pages/editor/index.html')
 
   createNewFile()
 }
@@ -30,9 +33,9 @@ const createNewFile = () => {
     path: `${app.getPath('documents')}/untitled.txt`,
   }
 
-  mainWindow.webContents.openDevTools()
+  mainWindow?.webContents.openDevTools()
 
-  mainWindow.webContents.send('set-file', file)
+  mainWindow?.webContents.send('set-file', file)
 }
 
 const template = [
@@ -57,22 +60,22 @@ const template = [
 
 
 ipcMain.on('window-minimize', () => {
-  mainWindow.minimize();
+  mainWindow?.minimize();
 });
 
 ipcMain.on('window-maximize', () => {
-  if (mainWindow.isMaximized()) {
-    mainWindow.unmaximize();
+  if (mainWindow?.isMaximized()) {
+    mainWindow?.unmaximize();
   } else {
-    mainWindow.maximize();
+    mainWindow?.maximize();
   }
 });
 
 ipcMain.on('window-close', () => {
-  mainWindow.close();
+  mainWindow?.close();
 });
 
-const menu = Menu.buildFromTemplate(template)
+const menu = Menu.buildFromTemplate(template as any[])
 Menu.setApplicationMenu(menu)
 
 app.whenReady().then(createWindow)
